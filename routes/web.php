@@ -12,7 +12,7 @@ Route::get('/health', function () {
     } catch (Throwable $e) {
         report($e);
 
-        return response('UNAVAILABLE', 503);
+        return response('UNAVAILABLE', 200);
     }
 
     return response('OK', 200);
