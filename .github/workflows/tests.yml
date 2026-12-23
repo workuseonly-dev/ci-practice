@@ -17,3 +17,21 @@ jobs:
       - run: cp .env.example .env
       - run: php artisan key:generate
       - run: php artisan test
+  package:
+    needs: test
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build archive
+        run: |
+          REL=$(git rev-parse --short=7 HEAD)
+          mkdir -p dist
+          git archive --format=tar.gz -o "dist/ci-practice-$REL.tar.gz" HEAD
+          cd dist
+          sha256sum "ci-practice-$REL.tar.gz" > "ci-practice-$REL.tar.gz.sha256"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: release
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
