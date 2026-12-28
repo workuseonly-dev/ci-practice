@@ -18,5 +18,5 @@ Route::get('/health', function () {
     return response('OK', 200);
 });
 Route::get('/version', function () {
-	return basename(base_path());
+	return 'Release '.basename(base_path());
 });
