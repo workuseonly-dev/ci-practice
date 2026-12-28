@@ -20,3 +20,6 @@ Route::get('/health', function () {
 Route::get('/version', function () {
 	return 'Release '.basename(base_path());
 });
+Route::get('/notes', function () {
+        return 'Notes: 'DB::table('notes')->count();
+});
