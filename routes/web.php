@@ -21,5 +21,5 @@ Route::get('/version', function () {
 	return 'Release '.basename(base_path());
 });
 Route::get('/notes', function () {
-        return 'Notes: 'DB::table('notes')->count();
+        return 'Notes: '.DB::table('notes')->count();
 });
