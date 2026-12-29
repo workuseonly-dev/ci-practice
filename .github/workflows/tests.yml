@@ -38,6 +38,11 @@ jobs:
   image:
     needs: test
     runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      packages: write
+    env:
+      IMAGE: ghcr.io/workuseonly-dev/ci-practice
     steps:
       - uses: actions/checkout@v7
       - name: Build and check image
@@ -45,3 +50,11 @@ jobs:
           TAG=$(git rev-parse --short=7 HEAD)
           docker build -t "ci-docker-app:$TAG" .
           docker run --rm "ci-docker-app:$TAG" php artisan --version
+      - name: Log in to the registry
+        env:
+          TOKEN: ${{ github.token }}
+         run: echo "$TOKEN" | docker login ghrc.io -u "${{ github.token }}" --password-stdin
+      - name: Push image
+        run: |
+          TAG=$(git rev-parse --short=7 HEAD)
+          docker push "$IMAGE:$TAG"
