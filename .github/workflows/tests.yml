@@ -39,7 +39,7 @@ jobs:
     needs: test
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@7
+      - uses: actions/checkout@v7
       - name: Build and check image
         run: |
           TAG=$(git rev-parse --short=7 HEAD)
