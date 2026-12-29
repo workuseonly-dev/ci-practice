@@ -48,8 +48,8 @@ jobs:
       - name: Build and check image
         run: |
           TAG=$(git rev-parse --short=7 HEAD)
-          docker build -t "ci-docker-app:$TAG" .
-          docker run --rm "ci-docker-app:$TAG" php artisan --version
+          docker build -t "$IMAGE:$TAG" .
+          docker run --rm "$IMAGE:$TAG" php artisan --version
       - name: Log in to the registry
         env:
           TOKEN: ${{ github.token }}
