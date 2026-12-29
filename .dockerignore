@@ -1,0 +1,8 @@
+.env
+.env.db
+.env.docker
+.git
+vendor
+node_modules
+database/*.sqlite
+storage/logs/*.log

@@ -1,0 +1,38 @@
+name: ci-docker
+
+services:
+  php:
+    build: .
+    image: ci-docker-app:${TAG}
+    env_file: .env.docker
+
+  web:
+    image: caddy:2-alpine
+    ports:
+      - "127.0.0.1:8090:80"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./public:/app/public:ro
+  db:
+    image: postgres:16
+    env_file: .env.db
+    volumes:
+      - db-data:/var/lib/postgresql/data
+  redis:
+    image: redis:7-alpine
+
+  worker:
+    image: ci-docker-app:${TAG}
+    env_file: .env.docker
+    user: www-data
+    command: php artisan queue:work
+    stop_grace_period: 60s
+
+  scheduler:
+    image: ci-docker-app:${TAG}
+    env_file: .env.docker
+    user: www-data
+    command: php artisan schedule:work
+
+volumes:
+  db-data:
