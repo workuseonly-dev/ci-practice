@@ -3,7 +3,10 @@ name: ci-docker
 services:
   php:
     image: ghcr.io/workuseonly-dev/ci-practice:${TAG}
+    restart: unless-stopped
     env_file: .env.docker
+    volumes:
+      - storage-data:/app/storage
     healthcheck:
       test: wget -q -O /dev/null http://web/health
       interval: 5s
@@ -12,6 +15,7 @@ services:
 
   web:
     image: caddy:2-alpine
+    restart: unless-stopped
     ports:
       - "127.0.0.1:8090:80"
     volumes:
@@ -20,25 +24,34 @@ services:
 
   db:
     image: postgres:16
+    restart: unless-stopped
     env_file: .env.db
     volumes:
       - db-data:/var/lib/postgresql/data
 
   redis:
     image: redis:7-alpine
+    restart: unless-stopped
 
   worker:
     image: ghcr.io/workuseonly-dev/ci-practice:${TAG}
+    restart: unless-stopped
     env_file: .env.docker
+    volumes:
+      - storage-data:/app/storage
     user: www-data
     command: php artisan queue:work
     stop_grace_period: 60s
 
   scheduler:
     image: ghcr.io/workuseonly-dev/ci-practice:${TAG}
+    restart: unless-stopped
     env_file: .env.docker
+    volumes:
+      - storage-data:/app/storage
     user: www-data
     command: php artisan schedule:work
 
 volumes:
   db-data:
+  storage-data:
